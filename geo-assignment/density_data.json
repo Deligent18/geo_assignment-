@@ -1,0 +1,84 @@
+{
+  "metadata": {
+    "description": "Density calculations for clinics in Bulawayo suburbs",
+    "source": "Based on 2022 ZIMSTAT census approximations",
+    "formula": "Density (per 10k pop) = (Clinics Count / Population) × 10000",
+    "bulawayo_centroid": {
+      "latitude": -20.15,
+      "longitude": 28.58
+    }
+  },
+  "suburbs": [
+    {
+      "suburb": "Iminyela",
+      "clinics_count": 1,
+      "population": 45000,
+      "area_km2": 12,
+      "density_per_10k_pop": 0.22,
+      "density_per_km2": 0.08
+    },
+    {
+      "suburb": "City Centre",
+      "clinics_count": 1,
+      "population": 25000,
+      "area_km2": 5,
+      "density_per_10k_pop": 0.40,
+      "density_per_km2": 0.20
+    },
+    {
+      "suburb": "Nkulumane",
+      "clinics_count": 1,
+      "population": 60000,
+      "area_km2": 18,
+      "density_per_10k_pop": 0.17,
+      "density_per_km2": 0.06
+    },
+    {
+      "suburb": "Pelandaba",
+      "clinics_count": 1,
+      "population": 35000,
+      "area_km2": 10,
+      "density_per_10k_pop": 0.29,
+      "density_per_km2": 0.10
+    },
+    {
+      "suburb": "Mzilikazi",
+      "clinics_count": 1,
+      "population": 40000,
+      "area_km2": 11,
+      "density_per_10k_pop": 0.25,
+      "density_per_km2": 0.09
+    },
+    {
+      "suburb": "Entumbane",
+      "clinics_count": 1,
+      "population": 55000,
+      "area_km2": 15,
+      "density_per_10k_pop": 0.18,
+      "density_per_km2": 0.07
+    },
+    {
+      "suburb": "Cowdray Park",
+      "clinics_count": 1,
+      "population": 50000,
+      "area_km2": 14,
+      "density_per_10k_pop": 0.20,
+      "density_per_km2": 0.07
+    },
+    {
+      "suburb": "Sunridge",
+      "clinics_count": 1,
+      "population": 20000,
+      "area_km2": 6,
+      "density_per_10k_pop": 0.50,
+      "density_per_km2": 0.17
+    }
+  ],
+  "totals": {
+    "total_clinics": 8,
+    "total_population": 330000,
+    "total_area_km2": 91,
+    "average_density_per_10k_pop": 0.24,
+    "average_density_per_km2": 0.09
+  }
+}

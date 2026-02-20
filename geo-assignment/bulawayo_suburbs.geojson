@@ -1,0 +1,187 @@
+{
+  "type": "FeatureCollection",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:EPSG::4326"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "suburb": "Nkulumane",
+        "population": 60000,
+        "area_km2": 18,
+        "pop_density": 3333,
+        "clinics_count": 1
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [28.53, -20.19],
+            [28.58, -20.19],
+            [28.58, -20.16],
+            [28.53, -20.16],
+            [28.53, -20.19]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "suburb": "City Centre",
+        "population": 25000,
+        "area_km2": 5,
+        "pop_density": 5000,
+        "clinics_count": 1
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [28.57, -20.17],
+            [28.60, -20.17],
+            [28.60, -20.13],
+            [28.57, -20.13],
+            [28.57, -20.17]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "suburb": "Iminyela",
+        "population": 45000,
+        "area_km2": 12,
+        "pop_density": 3750,
+        "clinics_count": 1
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [28.55, -20.19],
+            [28.62, -20.19],
+            [28.62, -20.14],
+            [28.55, -20.14],
+            [28.55, -20.19]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "suburb": "Pelandaba",
+        "population": 35000,
+        "area_km2": 10,
+        "pop_density": 3500,
+        "clinics_count": 1
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [28.50, -20.16],
+            [28.55, -20.16],
+            [28.55, -20.12],
+            [28.50, -20.12],
+            [28.50, -20.16]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "suburb": "Mzilikazi",
+        "population": 40000,
+        "area_km2": 11,
+        "pop_density": 3636,
+        "clinics_count": 1
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [28.55, -20.18],
+            [28.60, -20.18],
+            [28.60, -20.14],
+            [28.55, -20.14],
+            [28.55, -20.18]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "suburb": "Entumbane",
+        "population": 55000,
+        "area_km2": 15,
+        "pop_density": 3667,
+        "clinics_count": 1
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [28.54, -20.20],
+            [28.60, -20.20],
+            [28.60, -20.17],
+            [28.54, -20.17],
+            [28.54, -20.20]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "suburb": "Cowdray Park",
+        "population": 50000,
+        "area_km2": 14,
+        "pop_density": 3571,
+        "clinics_count": 1
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [28.59, -20.15],
+            [28.64, -20.15],
+            [28.64, -20.11],
+            [28.59, -20.11],
+            [28.59, -20.15]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "suburb": "Sunridge",
+        "population": 20000,
+        "area_km2": 6,
+        "pop_density": 3333,
+        "clinics_count": 1
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [28.58, -20.17],
+            [28.62, -20.17],
+            [28.62, -20.14],
+            [28.58, -20.14],
+            [28.58, -20.17]
+          ]
+        ]
+      }
+    }
+  ]
+}

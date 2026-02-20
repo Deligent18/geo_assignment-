@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_5547cc81bca86bf483a91f7d630e174c {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+    <div style="position: fixed; 
+                top: 10px; left: 50px; width: 350px; height: auto;
+                border:2px solid grey; z-index:9999; font-size:14px;
+                background-color:white; padding: 10px; border-radius: 5px;">
+        <b>Clinics in Bulawayo, Zimbabwe</b><br>
+        <span style="color: blue;">●</span> Public Clinic
+        <span style="color: red;">●</span> Private Clinic
+    </div>
+    
+    
+    <div style="position: fixed; 
+                bottom: 50px; right: 50px; width: 180px; height: auto;
+                border:2px solid grey; z-index:9999; font-size:12px;
+                background-color:white; padding: 10px; border-radius: 5px;">
+        <b>Legend</b><br>
+        <i class="fa fa-plus-sign" style="color:blue"></i> Public Clinic<br>
+        <i class="fa fa-star" style="color:red"></i> Private Clinic
+    </div>
+    
+    
+            <div class="folium-map" id="map_5547cc81bca86bf483a91f7d630e174c" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_5547cc81bca86bf483a91f7d630e174c = L.map(
+                "map_5547cc81bca86bf483a91f7d630e174c",
+                {
+                    center: [-20.15, 28.58],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 12,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_247bd8f0afbee89ce831d837fd2d19c5 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_247bd8f0afbee89ce831d837fd2d19c5.addTo(map_5547cc81bca86bf483a91f7d630e174c);
+        
+    
+            var marker_1aaac950fe06b02b9cf80d622b06b4d5 = L.marker(
+                [-20.1667, 28.5833],
+                {
+}
+            ).addTo(map_5547cc81bca86bf483a91f7d630e174c);
+        
+    
+            var icon_a8be63db0810c9217dc882b9cbad73a3 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plus-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_4cd35a40e2adc179e99cc249c3cfacf6 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_f4ce48e8436ba90fdfbc71954e5502e8 = $(`<div id="html_f4ce48e8436ba90fdfbc71954e5502e8" style="width: 100.0%; height: 100.0%;">         <div style="width: 200px;">             <h5>Mpilo Central Hospital Outpatient Clinic</h5>             <b>Type:</b> Public Clinic<br>             <b>Address:</b> Mpilo Central Hospital, Harare Road, Bulawayo<br>             <b>Suburb:</b> Iminyela<br>             <b>Services:</b> Outpatient, Immunizations, Mch<br>             <b>Status:</b> operational<br>             <b>Coordinates:</b> (-20.1667, 28.5833)         </div>         </div>`)[0];
+                popup_4cd35a40e2adc179e99cc249c3cfacf6.setContent(html_f4ce48e8436ba90fdfbc71954e5502e8);
+            
+        
+
+        marker_1aaac950fe06b02b9cf80d622b06b4d5.bindPopup(popup_4cd35a40e2adc179e99cc249c3cfacf6)
+        ;
+
+        
+    
+    
+            marker_1aaac950fe06b02b9cf80d622b06b4d5.bindTooltip(
+                `<div>
+                     Mpilo Central Hospital Outpatient Clinic (Public Clinic)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_1aaac950fe06b02b9cf80d622b06b4d5.setIcon(icon_a8be63db0810c9217dc882b9cbad73a3);
+            
+    
+            var marker_8f13b9c72eddb23c4ca7f117e02e7158 = L.marker(
+                [-20.149, 28.585],
+                {
+}
+            ).addTo(map_5547cc81bca86bf483a91f7d630e174c);
+        
+    
+        var popup_655215e083fe473d406df2504bb51966 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_082ed3a259709238680d2a306ca764df = $(`<div id="html_082ed3a259709238680d2a306ca764df" style="width: 100.0%; height: 100.0%;">         <div style="width: 200px;">             <h5>United Bulawayo Hospitals Clinic</h5>             <b>Type:</b> Public Clinic<br>             <b>Address:</b> United Bulawayo Hospitals, 13th Avenue, Bulawayo<br>             <b>Suburb:</b> City Centre<br>             <b>Services:</b> Emergency, Outpatient<br>             <b>Status:</b> operational<br>             <b>Coordinates:</b> (-20.149, 28.585)         </div>         </div>`)[0];
+                popup_655215e083fe473d406df2504bb51966.setContent(html_082ed3a259709238680d2a306ca764df);
+            
+        
+
+        marker_8f13b9c72eddb23c4ca7f117e02e7158.bindPopup(popup_655215e083fe473d406df2504bb51966)
+        ;
+
+        
+    
+    
+            marker_8f13b9c72eddb23c4ca7f117e02e7158.bindTooltip(
+                `<div>
+                     United Bulawayo Hospitals Clinic (Public Clinic)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_8f13b9c72eddb23c4ca7f117e02e7158.setIcon(icon_a8be63db0810c9217dc882b9cbad73a3);
+            
+    
+            var marker_a1b76ab1a7b976cc38dcc9beaaca1792 = L.marker(
+                [-20.175, 28.55],
+                {
+}
+            ).addTo(map_5547cc81bca86bf483a91f7d630e174c);
+        
+    
+        var popup_579e715ee7d4d3c2d113a1fccbffcf5b = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_b88fc4ca434446b5981b1000dc13f587 = $(`<div id="html_b88fc4ca434446b5981b1000dc13f587" style="width: 100.0%; height: 100.0%;">         <div style="width: 200px;">             <h5>Nkulumane Clinic</h5>             <b>Type:</b> Public Clinic<br>             <b>Address:</b> Nkulumane Township, Phase 3, Bulawayo<br>             <b>Suburb:</b> Nkulumane<br>             <b>Services:</b> Primary Care, Family Planning<br>             <b>Status:</b> operational<br>             <b>Coordinates:</b> (-20.175, 28.55)         </div>         </div>`)[0];
+                popup_579e715ee7d4d3c2d113a1fccbffcf5b.setContent(html_b88fc4ca434446b5981b1000dc13f587);
+            
+        
+
+        marker_a1b76ab1a7b976cc38dcc9beaaca1792.bindPopup(popup_579e715ee7d4d3c2d113a1fccbffcf5b)
+        ;
+
+        
+    
+    
+            marker_a1b76ab1a7b976cc38dcc9beaaca1792.bindTooltip(
+                `<div>
+                     Nkulumane Clinic (Public Clinic)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_a1b76ab1a7b976cc38dcc9beaaca1792.setIcon(icon_a8be63db0810c9217dc882b9cbad73a3);
+            
+    
+            var marker_8fdded1b354cf24c5a1b9b52cf8f126c = L.marker(
+                [-20.14, 28.52],
+                {
+}
+            ).addTo(map_5547cc81bca86bf483a91f7d630e174c);
+        
+    
+        var popup_c8e34a0179b30380643c4e5c622d7aff = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_ccdfd0b829f043aa858111027975319d = $(`<div id="html_ccdfd0b829f043aa858111027975319d" style="width: 100.0%; height: 100.0%;">         <div style="width: 200px;">             <h5>Pelandaba Clinic</h5>             <b>Type:</b> Public Clinic<br>             <b>Address:</b> Pelandaba West, Bulawayo<br>             <b>Suburb:</b> Pelandaba<br>             <b>Services:</b> Immunizations, Antenatal<br>             <b>Status:</b> operational<br>             <b>Coordinates:</b> (-20.14, 28.52)         </div>         </div>`)[0];
+                popup_c8e34a0179b30380643c4e5c622d7aff.setContent(html_ccdfd0b829f043aa858111027975319d);
+            
+        
+
+        marker_8fdded1b354cf24c5a1b9b52cf8f126c.bindPopup(popup_c8e34a0179b30380643c4e5c622d7aff)
+        ;
+
+        
+    
+    
+            marker_8fdded1b354cf24c5a1b9b52cf8f126c.bindTooltip(
+                `<div>
+                     Pelandaba Clinic (Public Clinic)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_8fdded1b354cf24c5a1b9b52cf8f126c.setIcon(icon_a8be63db0810c9217dc882b9cbad73a3);
+            
+    
+            var marker_851758f2414e1670029eb7c72d05b788 = L.marker(
+                [-20.16, 28.57],
+                {
+}
+            ).addTo(map_5547cc81bca86bf483a91f7d630e174c);
+        
+    
+        var popup_daf4145679c9de9f3527765b35756de9 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_bf1ce233c55d206a7d0e149db778ae2f = $(`<div id="html_bf1ce233c55d206a7d0e149db778ae2f" style="width: 100.0%; height: 100.0%;">         <div style="width: 200px;">             <h5>Mzilikazi Clinic</h5>             <b>Type:</b> Public Clinic<br>             <b>Address:</b> Mzilikazi Complex, Bulawayo<br>             <b>Suburb:</b> Mzilikazi<br>             <b>Services:</b> Outpatient, Hiv/Aids<br>             <b>Status:</b> operational<br>             <b>Coordinates:</b> (-20.16, 28.57)         </div>         </div>`)[0];
+                popup_daf4145679c9de9f3527765b35756de9.setContent(html_bf1ce233c55d206a7d0e149db778ae2f);
+            
+        
+
+        marker_851758f2414e1670029eb7c72d05b788.bindPopup(popup_daf4145679c9de9f3527765b35756de9)
+        ;
+
+        
+    
+    
+            marker_851758f2414e1670029eb7c72d05b788.bindTooltip(
+                `<div>
+                     Mzilikazi Clinic (Public Clinic)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_851758f2414e1670029eb7c72d05b788.setIcon(icon_a8be63db0810c9217dc882b9cbad73a3);
+            
+    
+            var marker_b5f71cf8408a2bd6383f4ada5838f5fa = L.marker(
+                [-20.18, 28.56],
+                {
+}
+            ).addTo(map_5547cc81bca86bf483a91f7d630e174c);
+        
+    
+        var popup_a70133dbee1d9613470863ff5ef5ed61 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_1c9f0bdfd3ed27466d9e30765f473753 = $(`<div id="html_1c9f0bdfd3ed27466d9e30765f473753" style="width: 100.0%; height: 100.0%;">         <div style="width: 200px;">             <h5>Entumbane Clinic</h5>             <b>Type:</b> Public Clinic<br>             <b>Address:</b> Entumbane Township, Bulawayo<br>             <b>Suburb:</b> Entumbane<br>             <b>Services:</b> Primary Care, Tb<br>             <b>Status:</b> operational<br>             <b>Coordinates:</b> (-20.18, 28.56)         </div>         </div>`)[0];
+                popup_a70133dbee1d9613470863ff5ef5ed61.setContent(html_1c9f0bdfd3ed27466d9e30765f473753);
+            
+        
+
+        marker_b5f71cf8408a2bd6383f4ada5838f5fa.bindPopup(popup_a70133dbee1d9613470863ff5ef5ed61)
+        ;
+
+        
+    
+    
+            marker_b5f71cf8408a2bd6383f4ada5838f5fa.bindTooltip(
+                `<div>
+                     Entumbane Clinic (Public Clinic)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_b5f71cf8408a2bd6383f4ada5838f5fa.setIcon(icon_a8be63db0810c9217dc882b9cbad73a3);
+            
+    
+            var marker_cd7b3a24e69d95ad18285ac146806217 = L.marker(
+                [-20.13, 28.61],
+                {
+}
+            ).addTo(map_5547cc81bca86bf483a91f7d630e174c);
+        
+    
+        var popup_61b7aeca458d3e84e06e3488b0c3cc8f = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_facfe4138cbfb45e27beec1c68442273 = $(`<div id="html_facfe4138cbfb45e27beec1c68442273" style="width: 100.0%; height: 100.0%;">         <div style="width: 200px;">             <h5>Cowdray Park Clinic</h5>             <b>Type:</b> Public Clinic<br>             <b>Address:</b> Cowdray Park, Bulawayo<br>             <b>Suburb:</b> Cowdray Park<br>             <b>Services:</b> Family Planning, Child Health<br>             <b>Status:</b> operational<br>             <b>Coordinates:</b> (-20.13, 28.61)         </div>         </div>`)[0];
+                popup_61b7aeca458d3e84e06e3488b0c3cc8f.setContent(html_facfe4138cbfb45e27beec1c68442273);
+            
+        
+
+        marker_cd7b3a24e69d95ad18285ac146806217.bindPopup(popup_61b7aeca458d3e84e06e3488b0c3cc8f)
+        ;
+
+        
+    
+    
+            marker_cd7b3a24e69d95ad18285ac146806217.bindTooltip(
+                `<div>
+                     Cowdray Park Clinic (Public Clinic)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_cd7b3a24e69d95ad18285ac146806217.setIcon(icon_a8be63db0810c9217dc882b9cbad73a3);
+            
+    
+            var marker_0ee4ff4fa983500f6b58ae168f2cf057 = L.marker(
+                [-20.155, 28.595],
+                {
+}
+            ).addTo(map_5547cc81bca86bf483a91f7d630e174c);
+        
+    
+            var icon_b1ab8f3f7677e8ed36a5226aa9488f06 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b2f53ec48c4fb92681d35505f478acc1 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_7c26ea24623011bdd712b9655f84cab9 = $(`<div id="html_7c26ea24623011bdd712b9655f84cab9" style="width: 100.0%; height: 100.0%;">         <div style="width: 200px;">             <h5>Ren-Thomas Clinic</h5>             <b>Type:</b> Private Clinic<br>             <b>Address:</b> Ren-Thomas Medical Centre, Bulawayo<br>             <b>Suburb:</b> Sunridge<br>             <b>Services:</b> General Practice, Lab Services<br>             <b>Status:</b> operational<br>             <b>Coordinates:</b> (-20.155, 28.595)         </div>         </div>`)[0];
+                popup_b2f53ec48c4fb92681d35505f478acc1.setContent(html_7c26ea24623011bdd712b9655f84cab9);
+            
+        
+
+        marker_0ee4ff4fa983500f6b58ae168f2cf057.bindPopup(popup_b2f53ec48c4fb92681d35505f478acc1)
+        ;
+
+        
+    
+    
+            marker_0ee4ff4fa983500f6b58ae168f2cf057.bindTooltip(
+                `<div>
+                     Ren-Thomas Clinic (Private Clinic)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_0ee4ff4fa983500f6b58ae168f2cf057.setIcon(icon_b1ab8f3f7677e8ed36a5226aa9488f06);
+            
+</script>
+</html>

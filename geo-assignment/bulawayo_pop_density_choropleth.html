@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_cd1d61a89a1b59a7a5ff3c88ef386b12 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/3.5.5/d3.min.js"></script>
+</head>
+<body>
+    
+    
+    <div style="position: fixed; 
+                top: 10px; left: 50px; width: 400px; height: auto;
+                border:2px solid grey; z-index:9999; font-size:14px;
+                background-color:white; padding: 10px; border-radius: 5px;">
+        <b>Population Density & Clinics in Bulawayo</b><br>
+        <small>Suburb population density (per km²) with clinic locations</small>
+    </div>
+    
+    
+    <div style="position: fixed; 
+                bottom: 50px; right: 50px; width: 200px; height: auto;
+                border:2px solid grey; z-index:9999; font-size:12px;
+                background-color:white; padding: 10px; border-radius: 5px;">
+        <b>Legend</b><br>
+        <b>Population Density:</b><br>
+        <span style="background-color: #ffffcc; padding: 2px 5px;">Low</span><br>
+        <span style="background-color: #fed976; padding: 2px 5px;">Medium-Low</span><br>
+        <span style="background-color: #feb24c; padding: 2px 5px;">Medium</span><br>
+        <span style="background-color: #fd8d3c; padding: 2px 5px;">Medium-High</span><br>
+        <span style="background-color: #f03b20; padding: 2px 5px;">High</span><br>
+        <span style="background-color: #bd0026; padding: 2px 5px;">Very High</span><br>
+        <hr>
+        <b>Clinics:</b><br>
+        <span style="color: blue;">●</span> Public Clinic<br>
+        <span style="color: red;">●</span> Private Clinic
+    </div>
+    
+    
+            <div class="folium-map" id="map_cd1d61a89a1b59a7a5ff3c88ef386b12" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_cd1d61a89a1b59a7a5ff3c88ef386b12 = L.map(
+                "map_cd1d61a89a1b59a7a5ff3c88ef386b12",
+                {
+                    center: [-20.15, 28.58],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 11,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_d38d2ac40f6b0048d8c4eea962c4d86d = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_d38d2ac40f6b0048d8c4eea962c4d86d.addTo(map_cd1d61a89a1b59a7a5ff3c88ef386b12);
+        
+    
+            var choropleth_95515fe2e19df5fd6876ad4e97ad2b5f = L.featureGroup(
+                {
+}
+            );
+        
+    
+        function geo_json_55dd060e16e0a8474232c8198b2b38eb_styler(feature) {
+            switch(feature.id) {
+                case "0": case "3": case "6": case "7": 
+                    return {"color": "black", "fillColor": "#ffffb2", "fillOpacity": 0.7, "opacity": 0.5, "weight": 2};
+                case "1": 
+                    return {"color": "black", "fillColor": "#bd0026", "fillOpacity": 0.7, "opacity": 0.5, "weight": 2};
+                default:
+                    return {"color": "black", "fillColor": "#fed976", "fillOpacity": 0.7, "opacity": 0.5, "weight": 2};
+            }
+        }
+        function geo_json_55dd060e16e0a8474232c8198b2b38eb_highlighter(feature) {
+            switch(feature.id) {
+                default:
+                    return {"fillOpacity": 0.8999999999999999, "weight": 4};
+            }
+        }
+
+        function geo_json_55dd060e16e0a8474232c8198b2b38eb_onEachFeature(feature, layer) {
+
+            layer.on({
+                mouseout: function(e) {
+                    if(typeof e.target.setStyle === "function"){
+                            geo_json_55dd060e16e0a8474232c8198b2b38eb.resetStyle(e.target);
+                    }
+                },
+                mouseover: function(e) {
+                    if(typeof e.target.setStyle === "function"){
+                        const highlightStyle = geo_json_55dd060e16e0a8474232c8198b2b38eb_highlighter(e.target.feature)
+                        e.target.setStyle(highlightStyle);
+                    }
+                },
+            });
+        };
+        var geo_json_55dd060e16e0a8474232c8198b2b38eb = L.geoJson(null, {
+                onEachFeature: geo_json_55dd060e16e0a8474232c8198b2b38eb_onEachFeature,
+            
+                style: geo_json_55dd060e16e0a8474232c8198b2b38eb_styler,
+            ...{
+}
+        });
+
+        function geo_json_55dd060e16e0a8474232c8198b2b38eb_add (data) {
+            geo_json_55dd060e16e0a8474232c8198b2b38eb
+                .addData(data);
+        }
+            geo_json_55dd060e16e0a8474232c8198b2b38eb_add({"bbox": [28.5, -20.2, 28.64, -20.11], "features": [{"bbox": [28.53, -20.19, 28.58, -20.16], "geometry": {"coordinates": [[[28.53, -20.19], [28.58, -20.19], [28.58, -20.16], [28.53, -20.16], [28.53, -20.19]]], "type": "Polygon"}, "id": "0", "properties": {"area_km2": 18, "clinics_count": 1, "pop_density": 3333, "population": 60000, "suburb": "Nkulumane"}, "type": "Feature"}, {"bbox": [28.57, -20.17, 28.6, -20.13], "geometry": {"coordinates": [[[28.57, -20.17], [28.6, -20.17], [28.6, -20.13], [28.57, -20.13], [28.57, -20.17]]], "type": "Polygon"}, "id": "1", "properties": {"area_km2": 5, "clinics_count": 1, "pop_density": 5000, "population": 25000, "suburb": "City Centre"}, "type": "Feature"}, {"bbox": [28.55, -20.19, 28.62, -20.14], "geometry": {"coordinates": [[[28.55, -20.19], [28.62, -20.19], [28.62, -20.14], [28.55, -20.14], [28.55, -20.19]]], "type": "Polygon"}, "id": "2", "properties": {"area_km2": 12, "clinics_count": 1, "pop_density": 3750, "population": 45000, "suburb": "Iminyela"}, "type": "Feature"}, {"bbox": [28.5, -20.16, 28.55, -20.12], "geometry": {"coordinates": [[[28.5, -20.16], [28.55, -20.16], [28.55, -20.12], [28.5, -20.12], [28.5, -20.16]]], "type": "Polygon"}, "id": "3", "properties": {"area_km2": 10, "clinics_count": 1, "pop_density": 3500, "population": 35000, "suburb": "Pelandaba"}, "type": "Feature"}, {"bbox": [28.55, -20.18, 28.6, -20.14], "geometry": {"coordinates": [[[28.55, -20.18], [28.6, -20.18], [28.6, -20.14], [28.55, -20.14], [28.55, -20.18]]], "type": "Polygon"}, "id": "4", "properties": {"area_km2": 11, "clinics_count": 1, "pop_density": 3636, "population": 40000, "suburb": "Mzilikazi"}, "type": "Feature"}, {"bbox": [28.54, -20.2, 28.6, -20.17], "geometry": {"coordinates": [[[28.54, -20.2], [28.6, -20.2], [28.6, -20.17], [28.54, -20.17], [28.54, -20.2]]], "type": "Polygon"}, "id": "5", "properties": {"area_km2": 15, "clinics_count": 1, "pop_density": 3667, "population": 55000, "suburb": "Entumbane"}, "type": "Feature"}, {"bbox": [28.59, -20.15, 28.64, -20.11], "geometry": {"coordinates": [[[28.59, -20.15], [28.64, -20.15], [28.64, -20.11], [28.59, -20.11], [28.59, -20.15]]], "type": "Polygon"}, "id": "6", "properties": {"area_km2": 14, "clinics_count": 1, "pop_density": 3571, "population": 50000, "suburb": "Cowdray Park"}, "type": "Feature"}, {"bbox": [28.58, -20.17, 28.62, -20.14], "geometry": {"coordinates": [[[28.58, -20.17], [28.62, -20.17], [28.62, -20.14], [28.58, -20.14], [28.58, -20.17]]], "type": "Polygon"}, "id": "7", "properties": {"area_km2": 6, "clinics_count": 1, "pop_density": 3333, "population": 20000, "suburb": "Sunridge"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_55dd060e16e0a8474232c8198b2b38eb.addTo(choropleth_95515fe2e19df5fd6876ad4e97ad2b5f);
+        
+    
+    var color_map_4fd2a125eb121895049f505b5e5e70e8 = {};
+
+    
+    color_map_4fd2a125eb121895049f505b5e5e70e8.color = d3.scale.threshold()
+              .domain([3333.0, 3336.3406813627253, 3339.681362725451, 3343.0220440881762, 3346.362725450902, 3349.703406813627, 3353.0440881763525, 3356.384769539078, 3359.7254509018035, 3363.066132264529, 3366.4068136272545, 3369.74749498998, 3373.0881763527054, 3376.4288577154307, 3379.7695390781564, 3383.1102204408817, 3386.4509018036074, 3389.7915831663327, 3393.132264529058, 3396.4729458917836, 3399.813627254509, 3403.1543086172346, 3406.49498997996, 3409.8356713426856, 3413.176352705411, 3416.517034068136, 3419.857715430862, 3423.198396793587, 3426.539078156313, 3429.879759519038, 3433.2204408817634, 3436.561122244489, 3439.9018036072143, 3443.24248496994, 3446.5831663326653, 3449.9238476953906, 3453.2645290581163, 3456.6052104208416, 3459.9458917835673, 3463.2865731462925, 3466.627254509018, 3469.9679358717435, 3473.308617234469, 3476.6492985971945, 3479.9899799599198, 3483.3306613226455, 3486.6713426853707, 3490.012024048096, 3493.3527054108217, 3496.693386773547, 3500.0340681362727, 3503.374749498998, 3506.7154308617232, 3510.056112224449, 3513.396793587174, 3516.7374749499, 3520.078156312625, 3523.418837675351, 3526.759519038076, 3530.1002004008014, 3533.440881763527, 3536.7815631262524, 3540.122244488978, 3543.4629258517034, 3546.8036072144287, 3550.1442885771544, 3553.4849699398796, 3556.8256513026054, 3560.1663326653306, 3563.507014028056, 3566.8476953907816, 3570.188376753507, 3573.5290581162326, 3576.869739478958, 3580.2104208416836, 3583.551102204409, 3586.891783567134, 3590.23246492986, 3593.573146292585, 3596.913827655311, 3600.254509018036, 3603.595190380762, 3606.935871743487, 3610.2765531062123, 3613.617234468938, 3616.9579158316633, 3620.298597194389, 3623.6392785571143, 3626.9799599198395, 3630.3206412825652, 3633.6613226452905, 3637.0020040080162, 3640.3426853707415, 3643.6833667334668, 3647.0240480961925, 3650.3647294589177, 3653.7054108216435, 3657.0460921843687, 3660.386773547094, 3663.7274549098197, 3667.068136272545, 3670.4088176352707, 3673.749498997996, 3677.090180360721, 3680.430861723447, 3683.771543086172, 3687.112224448898, 3690.452905811623, 3693.793587174349, 3697.134268537074, 3700.4749498997994, 3703.815631262525, 3707.1563126252504, 3710.496993987976, 3713.8376753507014, 3717.178356713427, 3720.5190380761524, 3723.8597194388776, 3727.2004008016033, 3730.5410821643286, 3733.8817635270543, 3737.2224448897796, 3740.563126252505, 3743.9038076152306, 3747.244488977956, 3750.5851703406815, 3753.925851703407, 3757.266533066132, 3760.607214428858, 3763.947895791583, 3767.2885771543088, 3770.629258517034, 3773.9699398797593, 3777.310621242485, 3780.6513026052103, 3783.991983967936, 3787.3326653306613, 3790.6733466933865, 3794.0140280561122, 3797.3547094188375, 3800.695390781563, 3804.0360721442885, 3807.376753507014, 3810.7174348697395, 3814.058116232465, 3817.3987975951904, 3820.7394789579157, 3824.0801603206414, 3827.4208416833667, 3830.7615230460924, 3834.1022044088177, 3837.442885771543, 3840.7835671342687, 3844.124248496994, 3847.4649298597196, 3850.805611222445, 3854.14629258517, 3857.486973947896, 3860.827655310621, 3864.168336673347, 3867.509018036072, 3870.8496993987974, 3874.190380761523, 3877.5310621242484, 3880.871743486974, 3884.2124248496993, 3887.5531062124246, 3890.8937875751503, 3894.2344689378756, 3897.5751503006013, 3900.9158316633266, 3904.256513026052, 3907.5971943887776, 3910.9378757515033, 3914.2785571142285, 3917.619238476954, 3920.9599198396795, 3924.300601202405, 3927.6412825651305, 3930.9819639278558, 3934.322645290581, 3937.6633266533067, 3941.004008016032, 3944.3446893787577, 3947.685370741483, 3951.0260521042082, 3954.366733466934, 3957.7074148296592, 3961.048096192385, 3964.38877755511, 3967.7294589178355, 3971.070140280561, 3974.4108216432865, 3977.751503006012, 3981.0921843687374, 3984.4328657314627, 3987.7735470941884, 3991.1142284569137, 3994.4549098196394, 3997.7955911823647, 4001.13627254509, 4004.4769539078156, 4007.8176352705414, 4011.1583166332666, 4014.498997995992, 4017.8396793587176, 4021.180360721443, 4024.5210420841686, 4027.861723446894, 4031.202404809619, 4034.543086172345, 4037.88376753507, 4041.224448897796, 4044.565130260521, 4047.9058116232463, 4051.246492985972, 4054.5871743486973, 4057.927855711423, 4061.2685370741483, 4064.6092184368736, 4067.9498997995993, 4071.2905811623245, 4074.6312625250503, 4077.9719438877755, 4081.312625250501, 4084.6533066132265, 4087.9939879759518, 4091.3346693386775, 4094.6753507014027, 4098.016032064128, 4101.356713426854, 4104.697394789579, 4108.038076152305, 4111.37875751503, 4114.719438877755, 4118.060120240481, 4121.400801603207, 4124.741482965932, 4128.082164328657, 4131.4228456913825, 4134.763527054109, 4138.104208416834, 4141.444889779559, 4144.785571142284, 4148.12625250501, 4151.466933867736, 4154.807615230461, 4158.148296593186, 4161.488977955912, 4164.829659318637, 4168.170340681363, 4171.511022044088, 4174.851703406814, 4178.192384769539, 4181.533066132264, 4184.87374749499, 4188.214428857716, 4191.555110220441, 4194.895791583166, 4198.236472945891, 4201.5771543086175, 4204.917835671343, 4208.258517034068, 4211.599198396793, 4214.939879759519, 4218.280561122245, 4221.62124248497, 4224.961923847695, 4228.302605210421, 4231.643286573146, 4234.983967935872, 4238.324649298597, 4241.6653306613225, 4245.006012024048, 4248.346693386773, 4251.687374749499, 4255.0280561122245, 4258.36873747495, 4261.709418837675, 4265.050100200401, 4268.390781563126, 4271.731462925852, 4275.072144288577, 4278.412825651302, 4281.753507014028, 4285.094188376754, 4288.434869739479, 4291.775551102204, 4295.11623246493, 4298.456913827656, 4301.797595190381, 4305.138276553106, 4308.478957915831, 4311.819639278558, 4315.160320641283, 4318.501002004008, 4321.841683366733, 4325.182364729459, 4328.523046092185, 4331.86372745491, 4335.204408817635, 4338.545090180361, 4341.885771543086, 4345.226452905812, 4348.567134268537, 4351.907815631263, 4355.248496993988, 4358.589178356713, 4361.929859719439, 4365.2705410821645, 4368.61122244489, 4371.951903807615, 4375.29258517034, 4378.6332665330665, 4381.973947895792, 4385.314629258517, 4388.655310621242, 4391.9959919839675, 4395.336673346694, 4398.677354709419, 4402.018036072144, 4405.3587174348695, 4408.699398797595, 4412.040080160321, 4415.380761523046, 4418.7214428857715, 4422.062124248497, 4425.402805611222, 4428.743486973948, 4432.084168336673, 4435.424849699399, 4438.765531062124, 4442.106212424849, 4445.446893787575, 4448.787575150301, 4452.128256513026, 4455.468937875751, 4458.809619238476, 4462.150300601203, 4465.490981963928, 4468.831663326653, 4472.172344689379, 4475.513026052104, 4478.85370741483, 4482.194388777555, 4485.53507014028, 4488.8757515030065, 4492.216432865732, 4495.557114228457, 4498.897795591182, 4502.238476953908, 4505.579158316634, 4508.919839679359, 4512.260521042084, 4515.60120240481, 4518.941883767535, 4522.282565130261, 4525.623246492986, 4528.9639278557115, 4532.304609218437, 4535.645290581162, 4538.985971943888, 4542.3266533066135, 4545.667334669339, 4549.008016032064, 4552.348697394789, 4555.689378757515, 4559.030060120241, 4562.370741482966, 4565.711422845691, 4569.0521042084165, 4572.392785571143, 4575.733466933868, 4579.074148296593, 4582.4148296593185, 4585.755511022044, 4589.09619238477, 4592.436873747495, 4595.77755511022, 4599.118236472946, 4602.458917835671, 4605.799599198397, 4609.140280561122, 4612.480961923848, 4615.821643286573, 4619.162324649298, 4622.503006012024, 4625.84368737475, 4629.184368737475, 4632.5250501002, 4635.865731462925, 4639.206412825652, 4642.547094188377, 4645.887775551102, 4649.228456913827, 4652.569138276553, 4655.909819639279, 4659.250501002004, 4662.591182364729, 4665.931863727455, 4669.27254509018, 4672.613226452906, 4675.953907815631, 4679.294589178357, 4682.635270541083, 4685.975951903807, 4689.316633266533, 4692.6573146292585, 4695.997995991984, 4699.33867735471, 4702.679358717435, 4706.0200400801605, 4709.360721442886, 4712.701402805611, 4716.042084168337, 4719.382765531062, 4722.723446893788, 4726.064128256513, 4729.404809619238, 4732.745490981964, 4736.08617234469, 4739.426853707415, 4742.76753507014, 4746.108216432865, 4749.448897795592, 4752.789579158317, 4756.130260521042, 4759.470941883767, 4762.811623246493, 4766.152304609219, 4769.492985971944, 4772.833667334669, 4776.174348697395, 4779.51503006012, 4782.855711422846, 4786.196392785571, 4789.537074148297, 4792.877755511022, 4796.218436873747, 4799.559118236473, 4802.899799599199, 4806.240480961924, 4809.581162324649, 4812.921843687374, 4816.2625250501005, 4819.603206412826, 4822.943887775551, 4826.284569138276, 4829.625250501002, 4832.965931863728, 4836.306613226453, 4839.647294589178, 4842.9879759519035, 4846.328657314629, 4849.669338677355, 4853.01002004008, 4856.3507014028055, 4859.691382765531, 4863.032064128256, 4866.372745490982, 4869.7134268537075, 4873.054108216433, 4876.394789579158, 4879.735470941883, 4883.076152304609, 4886.416833667335, 4889.75751503006, 4893.098196392786, 4896.4388777555105, 4899.779559118237, 4903.120240480962, 4906.460921843687, 4909.801603206413, 4913.142284569139, 4916.482965931864, 4919.823647294589, 4923.164328657314, 4926.505010020041, 4929.845691382766, 4933.186372745491, 4936.527054108216, 4939.867735470942, 4943.208416833668, 4946.549098196393, 4949.889779559118, 4953.230460921844, 4956.571142284569, 4959.911823647295, 4963.25250501002, 4966.593186372746, 4969.933867735471, 4973.274549098196, 4976.615230460922, 4979.9559118236475, 4983.296593186373, 4986.637274549098, 4989.977955911823, 4993.3186372745495, 4996.659318637275, 5000.0])
+              .range(['#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff']);
+    
+
+    color_map_4fd2a125eb121895049f505b5e5e70e8.x = d3.scale.linear()
+              .domain([3333.0, 5000.0])
+              .range([0, 450 - 50]);
+
+    color_map_4fd2a125eb121895049f505b5e5e70e8.legend = L.control({position: 'topright'});
+    color_map_4fd2a125eb121895049f505b5e5e70e8.legend.onAdd = function (map) {var div = L.DomUtil.create('div', 'legend'); return div};
+    color_map_4fd2a125eb121895049f505b5e5e70e8.legend.addTo(map_cd1d61a89a1b59a7a5ff3c88ef386b12);
+
+    color_map_4fd2a125eb121895049f505b5e5e70e8.xAxis = d3.svg.axis()
+        .scale(color_map_4fd2a125eb121895049f505b5e5e70e8.x)
+        .orient("top")
+        .tickSize(1)
+        .tickValues([3333.0, 3610.8333333333335, 3888.6666666666665, 4166.5, 4444.333333333333, 4722.166666666666, 5000.0]);
+
+    color_map_4fd2a125eb121895049f505b5e5e70e8.svg = d3.select(".legend.leaflet-control").append("svg")
+        .attr("id", 'legend')
+        .attr("width", 450)
+        .attr("height", 40);
+
+    color_map_4fd2a125eb121895049f505b5e5e70e8.g = color_map_4fd2a125eb121895049f505b5e5e70e8.svg.append("g")
+        .attr("class", "key")
+        .attr("fill", "black")
+        .attr("transform", "translate(25,16)");
+
+    color_map_4fd2a125eb121895049f505b5e5e70e8.g.selectAll("rect")
+        .data(color_map_4fd2a125eb121895049f505b5e5e70e8.color.range().map(function(d, i) {
+          return {
+            x0: i ? color_map_4fd2a125eb121895049f505b5e5e70e8.x(color_map_4fd2a125eb121895049f505b5e5e70e8.color.domain()[i - 1]) : color_map_4fd2a125eb121895049f505b5e5e70e8.x.range()[0],
+            x1: i < color_map_4fd2a125eb121895049f505b5e5e70e8.color.domain().length ? color_map_4fd2a125eb121895049f505b5e5e70e8.x(color_map_4fd2a125eb121895049f505b5e5e70e8.color.domain()[i]) : color_map_4fd2a125eb121895049f505b5e5e70e8.x.range()[1],
+            z: d
+          };
+        }))
+      .enter().append("rect")
+        .attr("height", 40 - 30)
+        .attr("x", function(d) { return d.x0; })
+        .attr("width", function(d) { return d.x1 - d.x0; })
+        .style("fill", function(d) { return d.z; });
+
+    color_map_4fd2a125eb121895049f505b5e5e70e8.g.call(color_map_4fd2a125eb121895049f505b5e5e70e8.xAxis).append("text")
+        .attr("class", "caption")
+        .attr("y", 21)
+        .attr("fill", "black")
+        .text("Population Density (per km\u00b2)");
+    
+            choropleth_95515fe2e19df5fd6876ad4e97ad2b5f.addTo(map_cd1d61a89a1b59a7a5ff3c88ef386b12);
+        
+    
+            var marker_9dae149b207cf8f5f4bd25142a9f00a4 = L.marker(
+                [-20.175000000000004, 28.555],
+                {
+}
+            ).addTo(map_cd1d61a89a1b59a7a5ff3c88ef386b12);
+        
+    
+            var div_icon_4cf60daed9d1ecf172b43cbe0c2a1a55 = L.divIcon({
+  "html": "\n        \u003cdiv style=\"\n            background-color: white;\n            border: 1px solid gray;\n            padding: 3px 6px;\n            font-size: 10px;\n            border-radius: 3px;\n            text-align: center;\n        \"\u003e\n            \u003cb\u003eNkulumane\u003c/b\u003e\u003cbr\u003e\n            Pop: 60,000\u003cbr\u003e\n            Density: 3333/km\u00b2\n        \u003c/div\u003e\n        ",
+  "className": "empty",
+});
+        
+    
+                marker_9dae149b207cf8f5f4bd25142a9f00a4.setIcon(div_icon_4cf60daed9d1ecf172b43cbe0c2a1a55);
+            
+    
+            var marker_b2df3648f79182dce474d8909a57dbe5 = L.marker(
+                [-20.150000000000002, 28.585000000000004],
+                {
+}
+            ).addTo(map_cd1d61a89a1b59a7a5ff3c88ef386b12);
+        
+    
+            var div_icon_7146116acfb7c145d366a1d041761982 = L.divIcon({
+  "html": "\n        \u003cdiv style=\"\n            background-color: white;\n            border: 1px solid gray;\n            padding: 3px 6px;\n            font-size: 10px;\n            border-radius: 3px;\n            text-align: center;\n        \"\u003e\n            \u003cb\u003eCity Centre\u003c/b\u003e\u003cbr\u003e\n            Pop: 25,000\u003cbr\u003e\n            Density: 5000/km\u00b2\n        \u003c/div\u003e\n        ",
+  "className": "empty",
+});
+        
+    
+                marker_b2df3648f79182dce474d8909a57dbe5.setIcon(div_icon_7146116acfb7c145d366a1d041761982);
+            
+    
+            var marker_e50425a97bda7f4a44b5bfe0cdc122ac = L.marker(
+                [-20.165000000000003, 28.585],
+                {
+}
+            ).addTo(map_cd1d61a89a1b59a7a5ff3c88ef386b12);
+        
+    
+            var div_icon_1ea45006aeec88982a17dfd622541024 = L.divIcon({
+  "html": "\n        \u003cdiv style=\"\n            background-color: white;\n            border: 1px solid gray;\n            padding: 3px 6px;\n            font-size: 10px;\n            border-radius: 3px;\n            text-align: center;\n        \"\u003e\n            \u003cb\u003eIminyela\u003c/b\u003e\u003cbr\u003e\n            Pop: 45,000\u003cbr\u003e\n            Density: 3750/km\u00b2\n        \u003c/div\u003e\n        ",
+  "className": "empty",
+});
+        
+    
+                marker_e50425a97bda7f4a44b5bfe0cdc122ac.setIcon(div_icon_1ea45006aeec88982a17dfd622541024);
+            
+    
+            var marker_0929ccc026a956def8c0bcaac4e50cf2 = L.marker(
+                [-20.14, 28.525000000000002],
+                {
+}
+            ).addTo(map_cd1d61a89a1b59a7a5ff3c88ef386b12);
+        
+    
+            var div_icon_ec4260e0dc77b07383613ca44734a91b = L.divIcon({
+  "html": "\n        \u003cdiv style=\"\n            background-color: white;\n            border: 1px solid gray;\n            padding: 3px 6px;\n            font-size: 10px;\n            border-radius: 3px;\n            text-align: center;\n        \"\u003e\n            \u003cb\u003ePelandaba\u003c/b\u003e\u003cbr\u003e\n            Pop: 35,000\u003cbr\u003e\n            Density: 3500/km\u00b2\n        \u003c/div\u003e\n        ",
+  "className": "empty",
+});
+        
+    
+                marker_0929ccc026a956def8c0bcaac4e50cf2.setIcon(div_icon_ec4260e0dc77b07383613ca44734a91b);
+            
+    
+            var marker_0067baf6702f061418c47e413643d296 = L.marker(
+                [-20.16, 28.575],
+                {
+}
+            ).addTo(map_cd1d61a89a1b59a7a5ff3c88ef386b12);
+        
+    
+            var div_icon_368359de9cb7c0ed7aa556779f831c37 = L.divIcon({
+  "html": "\n        \u003cdiv style=\"\n            background-color: white;\n            border: 1px solid gray;\n            padding: 3px 6px;\n            font-size: 10px;\n            border-radius: 3px;\n            text-align: center;\n        \"\u003e\n            \u003cb\u003eMzilikazi\u003c/b\u003e\u003cbr\u003e\n            Pop: 40,000\u003cbr\u003e\n            Density: 3636/km\u00b2\n        \u003c/div\u003e\n        ",
+  "className": "empty",
+});
+        
+    
+                marker_0067baf6702f061418c47e413643d296.setIcon(div_icon_368359de9cb7c0ed7aa556779f831c37);
+            
+    
+            var marker_5ba09022277d3cbd0a5cbde0655c0c79 = L.marker(
+                [-20.185, 28.57],
+                {
+}
+            ).addTo(map_cd1d61a89a1b59a7a5ff3c88ef386b12);
+        
+    
+            var div_icon_90d35ebb8a85fa6c7c59afb31cd52fcf = L.divIcon({
+  "html": "\n        \u003cdiv style=\"\n            background-color: white;\n            border: 1px solid gray;\n            padding: 3px 6px;\n            font-size: 10px;\n            border-radius: 3px;\n            text-align: center;\n        \"\u003e\n            \u003cb\u003eEntumbane\u003c/b\u003e\u003cbr\u003e\n            Pop: 55,000\u003cbr\u003e\n            Density: 3667/km\u00b2\n        \u003c/div\u003e\n        ",
+  "className": "empty",
+});
+        
+    
+                marker_5ba09022277d3cbd0a5cbde0655c0c79.setIcon(div_icon_90d35ebb8a85fa6c7c59afb31cd52fcf);
+            
+    
+            var marker_26f33beab07dc5400689ccdbbb95bcc9 = L.marker(
+                [-20.13, 28.615000000000002],
+                {
+}
+            ).addTo(map_cd1d61a89a1b59a7a5ff3c88ef386b12);
+        
+    
+            var div_icon_136c1daf408dea462f9db24d96d4d3ed = L.divIcon({
+  "html": "\n        \u003cdiv style=\"\n            background-color: white;\n            border: 1px solid gray;\n            padding: 3px 6px;\n            font-size: 10px;\n            border-radius: 3px;\n            text-align: center;\n        \"\u003e\n            \u003cb\u003eCowdray Park\u003c/b\u003e\u003cbr\u003e\n            Pop: 50,000\u003cbr\u003e\n            Density: 3571/km\u00b2\n        \u003c/div\u003e\n        ",
+  "className": "empty",
+});
+        
+    
+                marker_26f33beab07dc5400689ccdbbb95bcc9.setIcon(div_icon_136c1daf408dea462f9db24d96d4d3ed);
+            
+    
+            var marker_2b4404383ca19c330ff4ec6cc1a1a9e5 = L.marker(
+                [-20.155, 28.6],
+                {
+}
+            ).addTo(map_cd1d61a89a1b59a7a5ff3c88ef386b12);
+        
+    
+            var div_icon_0e15423ab710bf22d39562c9c23752e6 = L.divIcon({
+  "html": "\n        \u003cdiv style=\"\n            background-color: white;\n            border: 1px solid gray;\n            padding: 3px 6px;\n            font-size: 10px;\n            border-radius: 3px;\n            text-align: center;\n        \"\u003e\n            \u003cb\u003eSunridge\u003c/b\u003e\u003cbr\u003e\n            Pop: 20,000\u003cbr\u003e\n            Density: 3333/km\u00b2\n        \u003c/div\u003e\n        ",
+  "className": "empty",
+});
+        
+    
+                marker_2b4404383ca19c330ff4ec6cc1a1a9e5.setIcon(div_icon_0e15423ab710bf22d39562c9c23752e6);
+            
+    
+            var feature_group_e600acdc0884211f3de62cea5c2e27a7 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_8a16fdf627ec381e2036a0caef6a1e4e = L.marker(
+                [-20.1667, 28.5833],
+                {
+}
+            ).addTo(feature_group_e600acdc0884211f3de62cea5c2e27a7);
+        
+    
+            var icon_7fac8ddfd872a2c1b73eab975cae9c6b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plus-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_de7f3e38cfef267cfbf0ef42b805262f = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_288893b8a085e58aa22e58764c179416 = $(`<div id="html_288893b8a085e58aa22e58764c179416" style="width: 100.0%; height: 100.0%;">         <div style="width: 220px;">             <h5>Mpilo Central Hospital Outpatient Clinic</h5>             <b>Type:</b> Public Clinic<br>             <b>Address:</b> Mpilo Central Hospital, Harare Road, Bulawayo<br>             <b>Suburb:</b> Iminyela<br>             <b>Services:</b> Outpatient, Immunizations, Mch<br>             <b>Status:</b> operational         </div>         </div>`)[0];
+                popup_de7f3e38cfef267cfbf0ef42b805262f.setContent(html_288893b8a085e58aa22e58764c179416);
+            
+        
+
+        marker_8a16fdf627ec381e2036a0caef6a1e4e.bindPopup(popup_de7f3e38cfef267cfbf0ef42b805262f)
+        ;
+
+        
+    
+    
+            marker_8a16fdf627ec381e2036a0caef6a1e4e.bindTooltip(
+                `<div>
+                     Mpilo Central Hospital Outpatient Clinic (Public Clinic)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_8a16fdf627ec381e2036a0caef6a1e4e.setIcon(icon_7fac8ddfd872a2c1b73eab975cae9c6b);
+            
+    
+            var marker_39fb78cbf39e015f518fbca2dbba0f22 = L.marker(
+                [-20.149, 28.585],
+                {
+}
+            ).addTo(feature_group_e600acdc0884211f3de62cea5c2e27a7);
+        
+    
+        var popup_751e554ae7116aeb7f2089783045295f = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_b7ff6282bf3c9165ed04a96d5fc9cd2d = $(`<div id="html_b7ff6282bf3c9165ed04a96d5fc9cd2d" style="width: 100.0%; height: 100.0%;">         <div style="width: 220px;">             <h5>United Bulawayo Hospitals Clinic</h5>             <b>Type:</b> Public Clinic<br>             <b>Address:</b> United Bulawayo Hospitals, 13th Avenue, Bulawayo<br>             <b>Suburb:</b> City Centre<br>             <b>Services:</b> Emergency, Outpatient<br>             <b>Status:</b> operational         </div>         </div>`)[0];
+                popup_751e554ae7116aeb7f2089783045295f.setContent(html_b7ff6282bf3c9165ed04a96d5fc9cd2d);
+            
+        
+
+        marker_39fb78cbf39e015f518fbca2dbba0f22.bindPopup(popup_751e554ae7116aeb7f2089783045295f)
+        ;
+
+        
+    
+    
+            marker_39fb78cbf39e015f518fbca2dbba0f22.bindTooltip(
+                `<div>
+                     United Bulawayo Hospitals Clinic (Public Clinic)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_39fb78cbf39e015f518fbca2dbba0f22.setIcon(icon_7fac8ddfd872a2c1b73eab975cae9c6b);
+            
+    
+            var marker_46206771ff02c0d25d4505d5e2959ce3 = L.marker(
+                [-20.175, 28.55],
+                {
+}
+            ).addTo(feature_group_e600acdc0884211f3de62cea5c2e27a7);
+        
+    
+        var popup_923cdf5feec29562545bb98435ea11dd = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_b0f8d705b1e71667de99b0835b4d10db = $(`<div id="html_b0f8d705b1e71667de99b0835b4d10db" style="width: 100.0%; height: 100.0%;">         <div style="width: 220px;">             <h5>Nkulumane Clinic</h5>             <b>Type:</b> Public Clinic<br>             <b>Address:</b> Nkulumane Township, Phase 3, Bulawayo<br>             <b>Suburb:</b> Nkulumane<br>             <b>Services:</b> Primary Care, Family Planning<br>             <b>Status:</b> operational         </div>         </div>`)[0];
+                popup_923cdf5feec29562545bb98435ea11dd.setContent(html_b0f8d705b1e71667de99b0835b4d10db);
+            
+        
+
+        marker_46206771ff02c0d25d4505d5e2959ce3.bindPopup(popup_923cdf5feec29562545bb98435ea11dd)
+        ;
+
+        
+    
+    
+            marker_46206771ff02c0d25d4505d5e2959ce3.bindTooltip(
+                `<div>
+                     Nkulumane Clinic (Public Clinic)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_46206771ff02c0d25d4505d5e2959ce3.setIcon(icon_7fac8ddfd872a2c1b73eab975cae9c6b);
+            
+    
+            var marker_de62b5d264e14b089afa7ffe96571561 = L.marker(
+                [-20.14, 28.52],
+                {
+}
+            ).addTo(feature_group_e600acdc0884211f3de62cea5c2e27a7);
+        
+    
+        var popup_0083d619b417585dc3c4bd30abc0c29e = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_964aaadb316c6b2f76061862e5737136 = $(`<div id="html_964aaadb316c6b2f76061862e5737136" style="width: 100.0%; height: 100.0%;">         <div style="width: 220px;">             <h5>Pelandaba Clinic</h5>             <b>Type:</b> Public Clinic<br>             <b>Address:</b> Pelandaba West, Bulawayo<br>             <b>Suburb:</b> Pelandaba<br>             <b>Services:</b> Immunizations, Antenatal<br>             <b>Status:</b> operational         </div>         </div>`)[0];
+                popup_0083d619b417585dc3c4bd30abc0c29e.setContent(html_964aaadb316c6b2f76061862e5737136);
+            
+        
+
+        marker_de62b5d264e14b089afa7ffe96571561.bindPopup(popup_0083d619b417585dc3c4bd30abc0c29e)
+        ;
+
+        
+    
+    
+            marker_de62b5d264e14b089afa7ffe96571561.bindTooltip(
+                `<div>
+                     Pelandaba Clinic (Public Clinic)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_de62b5d264e14b089afa7ffe96571561.setIcon(icon_7fac8ddfd872a2c1b73eab975cae9c6b);
+            
+    
+            var marker_37b9789706b1c71cff1ea242228222f7 = L.marker(
+                [-20.16, 28.57],
+                {
+}
+            ).addTo(feature_group_e600acdc0884211f3de62cea5c2e27a7);
+        
+    
+        var popup_dc1ae0366eafa1d893e8a7721dc1933a = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_9b7cfd33e062b8720ea9da433dafde8e = $(`<div id="html_9b7cfd33e062b8720ea9da433dafde8e" style="width: 100.0%; height: 100.0%;">         <div style="width: 220px;">             <h5>Mzilikazi Clinic</h5>             <b>Type:</b> Public Clinic<br>             <b>Address:</b> Mzilikazi Complex, Bulawayo<br>             <b>Suburb:</b> Mzilikazi<br>             <b>Services:</b> Outpatient, Hiv/Aids<br>             <b>Status:</b> operational         </div>         </div>`)[0];
+                popup_dc1ae0366eafa1d893e8a7721dc1933a.setContent(html_9b7cfd33e062b8720ea9da433dafde8e);
+            
+        
+
+        marker_37b9789706b1c71cff1ea242228222f7.bindPopup(popup_dc1ae0366eafa1d893e8a7721dc1933a)
+        ;
+
+        
+    
+    
+            marker_37b9789706b1c71cff1ea242228222f7.bindTooltip(
+                `<div>
+                     Mzilikazi Clinic (Public Clinic)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_37b9789706b1c71cff1ea242228222f7.setIcon(icon_7fac8ddfd872a2c1b73eab975cae9c6b);
+            
+    
+            var marker_4af6efaf37e4b303b3308a26a10bd5d3 = L.marker(
+                [-20.18, 28.56],
+                {
+}
+            ).addTo(feature_group_e600acdc0884211f3de62cea5c2e27a7);
+        
+    
+        var popup_7fbaa0c6b5f2bfb09ca19d31b89b8153 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_b97f49221ec509226ddca25537f17b06 = $(`<div id="html_b97f49221ec509226ddca25537f17b06" style="width: 100.0%; height: 100.0%;">         <div style="width: 220px;">             <h5>Entumbane Clinic</h5>             <b>Type:</b> Public Clinic<br>             <b>Address:</b> Entumbane Township, Bulawayo<br>             <b>Suburb:</b> Entumbane<br>             <b>Services:</b> Primary Care, Tb<br>             <b>Status:</b> operational         </div>         </div>`)[0];
+                popup_7fbaa0c6b5f2bfb09ca19d31b89b8153.setContent(html_b97f49221ec509226ddca25537f17b06);
+            
+        
+
+        marker_4af6efaf37e4b303b3308a26a10bd5d3.bindPopup(popup_7fbaa0c6b5f2bfb09ca19d31b89b8153)
+        ;
+
+        
+    
+    
+            marker_4af6efaf37e4b303b3308a26a10bd5d3.bindTooltip(
+                `<div>
+                     Entumbane Clinic (Public Clinic)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_4af6efaf37e4b303b3308a26a10bd5d3.setIcon(icon_7fac8ddfd872a2c1b73eab975cae9c6b);
+            
+    
+            var marker_d37d204225a357168127d6af1eceb449 = L.marker(
+                [-20.13, 28.61],
+                {
+}
+            ).addTo(feature_group_e600acdc0884211f3de62cea5c2e27a7);
+        
+    
+        var popup_1c087fe2d9df8b50f9e4b592e34f34ae = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_f3367b2216540700d7d0b40d9a28e4d0 = $(`<div id="html_f3367b2216540700d7d0b40d9a28e4d0" style="width: 100.0%; height: 100.0%;">         <div style="width: 220px;">             <h5>Cowdray Park Clinic</h5>             <b>Type:</b> Public Clinic<br>             <b>Address:</b> Cowdray Park, Bulawayo<br>             <b>Suburb:</b> Cowdray Park<br>             <b>Services:</b> Family Planning, Child Health<br>             <b>Status:</b> operational         </div>         </div>`)[0];
+                popup_1c087fe2d9df8b50f9e4b592e34f34ae.setContent(html_f3367b2216540700d7d0b40d9a28e4d0);
+            
+        
+
+        marker_d37d204225a357168127d6af1eceb449.bindPopup(popup_1c087fe2d9df8b50f9e4b592e34f34ae)
+        ;
+
+        
+    
+    
+            marker_d37d204225a357168127d6af1eceb449.bindTooltip(
+                `<div>
+                     Cowdray Park Clinic (Public Clinic)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_d37d204225a357168127d6af1eceb449.setIcon(icon_7fac8ddfd872a2c1b73eab975cae9c6b);
+            
+    
+            var marker_d1b3bed5bd8ea0fdf7ba7c4729dc2793 = L.marker(
+                [-20.155, 28.595],
+                {
+}
+            ).addTo(feature_group_e600acdc0884211f3de62cea5c2e27a7);
+        
+    
+            var icon_2b20d7e29cbb473ae85d327dc2adc14b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_15ca3969d5483504d22411724729d58d = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_4f3871c766c0045e4c37e030cbcc8825 = $(`<div id="html_4f3871c766c0045e4c37e030cbcc8825" style="width: 100.0%; height: 100.0%;">         <div style="width: 220px;">             <h5>Ren-Thomas Clinic</h5>             <b>Type:</b> Private Clinic<br>             <b>Address:</b> Ren-Thomas Medical Centre, Bulawayo<br>             <b>Suburb:</b> Sunridge<br>             <b>Services:</b> General Practice, Lab Services<br>             <b>Status:</b> operational         </div>         </div>`)[0];
+                popup_15ca3969d5483504d22411724729d58d.setContent(html_4f3871c766c0045e4c37e030cbcc8825);
+            
+        
+
+        marker_d1b3bed5bd8ea0fdf7ba7c4729dc2793.bindPopup(popup_15ca3969d5483504d22411724729d58d)
+        ;
+
+        
+    
+    
+            marker_d1b3bed5bd8ea0fdf7ba7c4729dc2793.bindTooltip(
+                `<div>
+                     Ren-Thomas Clinic (Private Clinic)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_d1b3bed5bd8ea0fdf7ba7c4729dc2793.setIcon(icon_2b20d7e29cbb473ae85d327dc2adc14b);
+            
+    
+            feature_group_e600acdc0884211f3de62cea5c2e27a7.addTo(map_cd1d61a89a1b59a7a5ff3c88ef386b12);
+        
+    
+            var layer_control_11bfe84c3b76faf5aef5f70a3456a693_layers = {
+                base_layers : {
+                    "openstreetmap" : tile_layer_d38d2ac40f6b0048d8c4eea962c4d86d,
+                },
+                overlays :  {
+                    "Population Density" : choropleth_95515fe2e19df5fd6876ad4e97ad2b5f,
+                    "Clinics" : feature_group_e600acdc0884211f3de62cea5c2e27a7,
+                },
+            };
+            let layer_control_11bfe84c3b76faf5aef5f70a3456a693 = L.control.layers(
+                layer_control_11bfe84c3b76faf5aef5f70a3456a693_layers.base_layers,
+                layer_control_11bfe84c3b76faf5aef5f70a3456a693_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": true,
+  "autoZIndex": true,
+}
+            ).addTo(map_cd1d61a89a1b59a7a5ff3c88ef386b12);
+
+        
+</script>
+</html>

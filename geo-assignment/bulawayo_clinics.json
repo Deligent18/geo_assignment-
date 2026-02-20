@@ -1,0 +1,90 @@
+[
+  {
+    "id": "cli001",
+    "name": "Mpilo Central Hospital Outpatient Clinic",
+    "type": "Public Clinic",
+    "address": "Mpilo Central Hospital, Harare Road, Bulawayo",
+    "suburb": "Iminyela",
+    "latitude": -20.1667,
+    "longitude": 28.5833,
+    "services": ["Outpatient", "Immunizations", "Mch"],
+    "status": "operational"
+  },
+  {
+    "id": "cli002",
+    "name": "United Bulawayo Hospitals Clinic",
+    "type": "Public Clinic",
+    "address": "United Bulawayo Hospitals, 13th Avenue, Bulawayo",
+    "suburb": "City Centre",
+    "latitude": -20.1490,
+    "longitude": 28.5850,
+    "services": ["Emergency", "Outpatient"],
+    "status": "operational"
+  },
+  {
+    "id": "cli003",
+    "name": "Nkulumane Clinic",
+    "type": "Public Clinic",
+    "address": "Nkulumane Township, Phase 3, Bulawayo",
+    "suburb": "Nkulumane",
+    "latitude": -20.1750,
+    "longitude": 28.5500,
+    "services": ["Primary Care", "Family Planning"],
+    "status": "operational"
+  },
+  {
+    "id": "cli004",
+    "name": "Pelandaba Clinic",
+    "type": "Public Clinic",
+    "address": "Pelandaba West, Bulawayo",
+    "suburb": "Pelandaba",
+    "latitude": -20.1400,
+    "longitude": 28.5200,
+    "services": ["Immunizations", "Antenatal"],
+    "status": "operational"
+  },
+  {
+    "id": "cli005",
+    "name": "Mzilikazi Clinic",
+    "type": "Public Clinic",
+    "address": "Mzilikazi Complex, Bulawayo",
+    "suburb": "Mzilikazi",
+    "latitude": -20.1600,
+    "longitude": 28.5700,
+    "services": ["Outpatient", "Hiv/Aids"],
+    "status": "operational"
+  },
+  {
+    "id": "cli006",
+    "name": "Entumbane Clinic",
+    "type": "Public Clinic",
+    "address": "Entumbane Township, Bulawayo",
+    "suburb": "Entumbane",
+    "latitude": -20.1800,
+    "longitude": 28.5600,
+    "services": ["Primary Care", "Tb"],
+    "status": "operational"
+  },
+  {
+    "id": "cli007",
+    "name": "Cowdray Park Clinic",
+    "type": "Public Clinic",
+    "address": "Cowdray Park, Bulawayo",
+    "suburb": "Cowdray Park",
+    "latitude": -20.1300,
+    "longitude": 28.6100,
+    "services": ["Family Planning", "Child Health"],
+    "status": "operational"
+  },
+  {
+    "id": "cli008",
+    "name": "Ren-Thomas Clinic",
+    "type": "Private Clinic",
+    "address": "Ren-Thomas Medical Centre, Bulawayo",
+    "suburb": "Sunridge",
+    "latitude": -20.1550,
+    "longitude": 28.5950,
+    "services": ["General Practice", "Lab Services"],
+    "status": "operational"
+  }
+]
